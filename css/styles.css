@@ -3,7 +3,7 @@ html {
     background-color: #000000; /* fallback i guess */
     background-image:
         linear-gradient(#0000009a, #0000009a),
-        url('/images/assets/THEDEPTHS.png');
+        url('../images/assets/THEDEPTHS.png');
     background-size: cover;
     background-repeat: no-repeat;
     min-height: 100%;
@@ -73,7 +73,7 @@ h1, h2, h3, h4, label {
 
 @font-face {
   font-family: "8bitoperator JVE Regular";
-  src: url("./fonts/8bitoperator_jve.woff") format("woff2");
+  src: url("fonts/8bitoperator_jve.woff") format("woff2");
   font-weight: 800;
   font-style: normal;
   size-adjust: 150%;
@@ -98,7 +98,7 @@ h1, h2, h3, h4, label {
     background: #000;
     background-image:
         linear-gradient(#0000009a, #0000009a),
-        url('/images/assets/gridbox.png');
+        url('../images/assets/gridbox.png');
     background-repeat: repeat;
     background-position: 0 0;
 
@@ -127,7 +127,7 @@ h1, h2, h3, h4, label {
   min-height: 0;
 
   margin: 2vw auto;
-  background-image: url('/images/assets/delta-rune-maker.gif');
+  background-image: url('../images/assets/delta-rune-maker.gif');
   background-size: contain;
   background-position: center;
 }
