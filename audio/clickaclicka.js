@@ -1,12 +1,12 @@
 
 function sndSelect(){
-    var audio = new Audio("snd_select.wav");
+    var audio = new Audio("../audio/snd_select.wav");
     audio.volume = 1;
     audio.play(); 
 }
 
 function sndSqueak() {
-  var audio = new Audio("snd_squeak.wav");
+  var audio = new Audio("../audio/snd_squeak.wav");
   audio.volume = 0.5;
   audio.play();
 }
