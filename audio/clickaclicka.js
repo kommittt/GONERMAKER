@@ -1,7 +1,7 @@
 
 function sndSelect(){
     var audio = new Audio("../audio/snd_select.wav");
-    audio.volume = 1;
+    audio.volume = 0.8;
     audio.play(); 
 }
 
@@ -11,6 +11,19 @@ function sndSqueak() {
   audio.play();
 }
 
-document.querySelectorAll("a").forEach(function (link) {
+function audANOTHERHIM() {
+   var audio = document.getElementById('audANOTHERHIM');
+   audio.muted = !audio.muted;
+
+   if (audio.muted) {
+   document.getElementById('txtANOTHERHIM').textContent="enable music";}
+
+   if (!audio.muted) {
+   document.getElementById('txtANOTHERHIM').textContent="disable music";}
+}
+
+
+document.querySelectorAll(["a", "button"]).forEach(function (link) {
   link.addEventListener("mouseenter", sndSqueak);
 });
+

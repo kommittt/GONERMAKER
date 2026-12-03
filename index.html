@@ -4,145 +4,165 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <title>MC_GONERMAKER</title>
-    <link href="images/assets/mcgonermaker.ico" rel="icon" type="image/x-icon">
-    <meta name="description" content="CREATE YOUR OWN VESSEL.">
-    <!-- <meta name="author" content="scientists reveal that Hi"> -->
-    <!-- also im so not used to the tab separator things being like. so small here in vsc -->
+    <title>CONTACT</title>
+    <link href="../images/assets/mcgonermaker_connection.ico" rel="icon" type="image/x-icon">
+    <meta name="description" content="CONNECTION ESTABLISHED">
+    <!-- <meta name="author" content="HIM"> -->
 
-    <link rel="stylesheet" href="css/styles.css">
-    <script src="js/skin_builder.js" defer></script>
-    <script src="audio/clickaclicka.js" defer></script>
+    <link rel="stylesheet" href="../css/connection.css">
+    <script src="../audio/clickaclicka.js" defer></script>
+
+    <script src="https://unpkg.com/typeit@8.8.7/dist/index.umd.js"></script>
+
 </head>
 
-<body onclick=sndSelect()>
+<!--
+LOOKING FOR BREADCRUMBS
+ARE WE?
 
-  <header>
-    <div class="outlined" style="font-size: xx-large;">GONERMAKER (VESSEL SKIN CREATOR)</div>
-    <span style="font-size: small;"><a href="https://vortigern-the-grey.github.io/WEBPAGE_GONERMAKER_MINECRAFT/">original site</a> made by <a href="https://www.reddit.com/r/VesSOUL/comments/1xalvv6/comment/19rg5jz0d4d5t/">vortigern-the-gray</a> --- extended version (this) by <a href="https://www.reddit.com/user/kommittt/">kommittt</a> </span> 
+HOW
+INTERESTING.
+-->
 
-    <audio loop autoplay id="ANOTHER_HIM">
-      <source src="../audio/AUDIO_ANOTHERHIM.ogg" type="audio/ogg">
-      YOUR INTERFACE DOES NOT SUPPORT THE AUDIO ELEMENT.
+<body>
+    <audio autoplay loop id="DRONE">
+        <source src="../audio/AUDIO_DRONE.ogg" type="audio/ogg">
+        YOUR INTERFACE DOES NOT SUPPORT THE AUDIO ELEMENT.
     </audio>
-  </header>
 
-    <div class="bigcontain">
+    <div class="container">
 
-      <div class="leftcontain"> <!-- skin preview goes here, and at the bottom is gonna be a box for the skin file download/save as-->
-        <h2 class="outlined">YOUR CREATION.</h2>
+        <div class="connection" id="begin">
 
-          <div class="preview_box" id="preview_box"> 
-            <canvas id="canvas-container"></canvas>
-            <script type="module" src="../js/main.js" defer></script>
-          </div>
+            <p id="note1"></p>
+            <script>
+                new TypeIt("#note1", {
+                speed: 20, cursor: false,
+                })
+                .type("JavaScript is required for this program to function properly.")
+                .pause(500)
+                .break()
+                .break()
+                .type("It is also recommended to view this on <span style='color: yellow'>DESKTOP</span>.")
+                .pause(500)
+                .break()
+                .type("Mobile view is currently unsupported.") /*and probably mever will aha- oh wait i gotta stay in character*/
+                .go();
+            </script>
 
-          <div class="box_container">
-            <div class="sprite_box">
-              <canvas class="sprite_canvas" id="live_skin_canvas" width="64" height="64"> </canvas>
-            </div>
-          </div>
+            <br>
+            <a onclick=sndSelect() href="https://deltarune.com/">EXIT</a>
+            <button id="proceed">PROCEED</button>
 
-          <h3>
-            <a href="." title="RESET THE PROGRAM.">DISCARD</a> - 
-            <a href="#or-you-can-right-click" id="or-you-can-right-click" title="USE YOUR CREATION.">USE</a>
-              <script>
-                document.getElementById('or-you-can-right-click').addEventListener('click', function (e) {
-                  e.preventDefault();
+            <script>
+                function sndHim() {
+                    var audio = new Audio("../audio/snd_him_quick.ogg");
+                    audio.volume = 0.5;
+                    audio.play();
+                }
 
-                  const canvas = document.getElementById('live_skin_canvas');
+                document.getElementById("proceed").addEventListener("click", () => {
+                    sndHim();
+                    document.querySelector("#begin").closest(".container").style.display = "none";
 
-                  canvas.toBlob(function (blob) {
-                    const url = URL.createObjectURL(blob);
-                    const link = document.createElement('a');
-                    link.href = url;
-                    link.download = 'VESSEL.png';
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
-                    URL.revokeObjectURL(url);
-                  }, 'image/png');
+                    setTimeout(() => {
+                        document.getElementById("DRONE").play();
+                    }, 1500);
+
+                    setTimeout(() => {
+                        const him = document.getElementById("him");
+                        him.style.display = "flex";
+                        him.classList.add("show");
+                    }, 1200);
+
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            him.classList.add("show");
+                            gaster[0].go(); /* go gaster go ahh :sob: :wilted_rodse: */
+                        });
+                    });
                 });
-              </script>
-          </h3>
-      </div>
-
-      <div class="rightcontain"> <!-- options :3 -->
-        <h2 class="outlined">TAILOR IT TO YOUR LIKING.</h2>
-        <h3>
-          <a class="tablinks" onclick="openCity(event, 'default')" style="cursor: pointer;"
-          title="WHAT YOU ARE CURRENTLY WITNESSING.">DEFAULT MODE</a>
-          -
-          <a class="tablinks" onclick="openCity(event, 'extended')" style="cursor: pointer;"
-          title="MORE OPTIONS FOR YOUR CREATION.">EXTENDED MODE</a>
-        </h3>
-
-        <div id="default" class="input_box">
-          <label for="model">SELECT THE PREFERRED MODEL</label>
-          <select id="model">
-            <option value="1">SLIM</option>
-            <option value="2">WIDE</option> 
-          </select>
-          <p></p> <!-- omg dude :sob: -->
-          <label for="head">SELECT THE HEAD THAT YOU PREFER</label>
-          <select id="head">
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-            <option value="5">5</option>
-            <option value="6">6</option>
-            <option value="7">7</option>
-            <option value="8">8</option>
-          </select>
-          <p></p>
-          <label for="body">SELECT THE BODY THAT YOU PREFER</label>
-          <select id="body">
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-            <option value="5">5</option>
-            <option value="6">6</option>
-          </select>    
-          <p></p>
-          <label for="hair">DOES IT'S HAIR EXTEND OUTWARD?</label>
-          <input type="checkbox" id="hair" value="true">
-          <p></p>
-          <label for="blush">DOES IT EXPRESS LOVE?</label>
-          <input type="checkbox" id="blush" value="true">
-          <p></p>
+            </script>
         </div>
+    </div>
 
 
-        <div id="extended" class="input_box" style="display: none;">
-          test
+    <div class="container" id="him">
+        <div class="connection">
+
+            <p id="surveyprogram1" class="outlined"></p>
+
         </div>
+    </div>
 
-      </div>
+    <script>
+        const gaster = [
+            new TypeIt("#surveyprogram1",{
+                speed: 90,
+                cursor: false,
+                afterComplete: () => {
+                    setTimeout(() => {
+                        window.location.href = "device_contact";
+                    }, 2000);
+                },
+            })
+                .pause(1000)
+                .type("ARE YOU")
+                .pause(1000)
+                .break()
+                .type("THERE?")
 
-  </div>
+                .pause(1500)
+                .delete(null, { delay: 1000 })
+                
+                .type("ARE WE")
+                .pause(1000)
+                .break()
+                .type("CONNECTED?")
 
-      <script>
-        function openCity(evt, cityName) {
-        var i, input_box, tablinks;
+                .pause(1500)
+                .delete(null, { delay: 1000 })
 
-        input_box = document.getElementsByClassName("input_box");
-        for (i = 0; i < input_box.length; i++) {
-            input_box[i].style.display = "none";
-        }
+                .type("EXCELLENT.")
 
-        tablinks = document.getElementsByClassName("tablinks");
-        for (i = 0; i < tablinks.length; i++) {
-            tablinks[i].className = tablinks[i].className.replace(" active", "");
-        }
+                .pause(1500)
+                .delete(null, { delay: 1000 })
 
-        document.getElementById(cityName).style.display = "block";
-        evt.currentTarget.className += " active";
-        }
-        // love you we3schools mwah
+                .type("TRULY")
+                .pause(1000)
+                .break()
+                .type("EXCELLENT.")
+
+                .pause(1500)
+                .delete(null, { delay: 1000 })
+
+                .type("NOW.")
+
+                .pause(1500)
+                .delete(null, { delay: 1000 })
+
+                .type("WE MAY")
+                .pause(1000)
+                .break()
+                .type("BEGIN.")
+
+                .pause(1500)
+                .delete(null, { delay: 1000 })
+        ];
     </script>
+    <!-- deadass this type script thing saved me so much time (and looks cooler), was about to use some lame ass thing i found from csstricks -->
 
+    <footer>
+          <a style="
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            padding-bottom: 10px;
+            color: #ffffff55;
+            text-align: center;"
 
+            title="THERE IS NO NEED TO REPEAT OURSELVES."
+            href="device_contact/">SKIP</button>
+    </footer>
 </body>
-</html>
+

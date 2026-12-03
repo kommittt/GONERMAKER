@@ -1,0 +1,155 @@
+html {
+    background-color: black;
+    user-select: none;
+
+
+    scrollbar-color: #ffffff #000000;
+
+    font-family: "8bitoperator JVE Regular", monospace;
+    color: white;
+}
+
+@font-face {
+    font-family: "8bitoperator JVE Regular";
+    src: url("fonts/8bitoperator_jve.woff") format("woff2");
+    font-weight: 800;
+    font-style: normal;
+    size-adjust: 150%;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 95vh;
+}
+.connection {
+    text-align: center;
+}
+
+#surveyprogram1 {
+    font-size: larger;
+}
+
+.yell {
+    color: yellow;
+    -webkit-text-stroke: 5px transparent;
+    animation: gaster-text-effect-thing-yellow 5s ease-in-out infinite;
+    
+    transition: all ease-out 0.3s;
+}
+@keyframes gaster-text-effect-thing-yellow {
+    0%, 100% {
+        -webkit-text-stroke-color: transparent;
+    }
+    50% {
+        -webkit-text-stroke-color: #ffff005a;
+    }
+}
+
+.outlined {
+    color: white;
+    -webkit-text-stroke: 5px transparent;
+    animation: gaster-text-effect-thing 5s ease-in-out infinite;
+    
+    transition: all ease-out 0.3s;
+}
+@keyframes gaster-text-effect-thing {
+    0%, 100% {
+        -webkit-text-stroke-color: transparent;
+    }
+    50% {
+        -webkit-text-stroke-color: #ffffff5a;
+    }
+}
+
+button {
+    border: 2px solid transparent;
+    background-color: transparent;
+    color: #fff;
+    font-family: "8bitoperator JVE Regular", monospace;
+    font-size: large;
+    align-items: center;
+    transition: all ease-out 0.2s;
+}
+button::before {
+    content: "";
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin: 0 10px;
+    background: url('../images/assets/YOU.png');
+    opacity: 0;
+}
+button:hover {
+    color: #ffff00;
+    cursor: pointer;
+    /* border-color: #fff; -- dont need it anymroe since i got the soul working */
+}
+button:hover::before {
+    opacity: 1;
+    transition: opacity 0.2s ease-out;
+}
+button .outlined {
+    color: transparent;
+    opacity: 0;
+    -webkit-text-stroke-color: transparent
+}
+
+button.selected, button.buttonmodel.selected {
+    color: #ffff00 !important;
+    cursor: pointer;
+}
+button.selected::before, button.buttonmodel.selected::before {
+    opacity: 1;
+    transition: opacity 0.2s ease-out;
+}
+
+a {
+    color: #fff;
+    font-family: "8bitoperator JVE Regular", monospace;
+    font-size: large;
+    align-items: center;
+    transition: all ease-out 0.2s;
+    text-decoration: none;
+}
+a::before {
+    content: "";
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin: 0 10px;
+    background: url('../images/assets/YOU.png');
+    opacity: 0;
+}
+a:hover {
+    color: #ffff00;
+    cursor: pointer;
+}
+a:hover::before {
+    opacity: 1;
+    transition: opacity 0.2s ease-out;
+}
+a .outlined {
+    color: transparent;
+    opacity: 0;
+    -webkit-text-stroke-color: transparent
+}
+
+#him {
+    display: none;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+#him.show {
+    opacity: 1;
+}
+
+#begin {
+    transition: opacity 1s ease-in-out;
+}
+#begin.bye {
+    opacity: 0;
+    pointer-events: none;
+}

@@ -1,4 +1,9 @@
-import { Render } from 'https://esm.run/skin3d';
+import {
+  Render,
+  IdleAnimation, 
+  WalkingAnimation, 
+  RunningAnimation,
+} from 'https://esm.run/skin3d';
 
 // First load of skinCanvas
 const skinCanvas = document.getElementById('live_skin_canvas');
@@ -12,6 +17,8 @@ const viewer = new Render({
   width: container.clientWidth,
   height: container.clientHeight,
   model: 'default', 
+
+  enableControls: true,
 });
 
 // debounce function for refreshSkin
@@ -48,6 +55,7 @@ debouncedRefresh();
 
 // Enable auto-rotation
 viewer.autoRotate = true;
+viewer.autoRotateSpeed = 0.5;
 
 // Canvas resizer
 window.addEventListener("resize", () => {
@@ -72,4 +80,30 @@ skinCanvas.addEventListener("canvasUpdate", () => {
       console.log("skin updated on preview");
     }, 0);
   });
+});
+
+
+
+// adding these too -k    -------------------------------------------
+
+// Create animation buttons
+document.getElementById('buttsIdle').addEventListener('click', () => {
+  viewer.animation = new IdleAnimation();
+  viewer.animation.speed = 1;
+});
+
+document.getElementById('buttsWalk').addEventListener('click', () => {
+  viewer.animation = new WalkingAnimation();
+  viewer.animation.speed = 0.8;
+});
+
+document.getElementById('buttsRun').addEventListener('click', () => {
+  viewer.animation = new RunningAnimation();
+  viewer.animation.speed = 0.6;
+});
+
+// Stop animation
+document.getElementById('buttsStop').addEventListener('click', () => {
+  viewer.animation = null;
+  
 });

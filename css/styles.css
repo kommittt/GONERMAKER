@@ -7,6 +7,21 @@ html {
     background-size: cover;
     background-repeat: no-repeat;
     min-height: 100%;
+
+    user-select: none;
+    scrollbar-color: #ffffff #000000;
+}
+@font-face {
+  font-family: "8bitoperator JVE Regular";
+  src: url("../css/fonts/8bitoperator_jve.woff") format("woff");
+  font-weight: 800;
+  font-style: normal;
+  size-adjust: 150%;
+}
+/* istg this css is so messy im getting constantly lost i need to fix ts*/
+
+header {
+  padding: 20px 0px 0px 50px;
 }
 
 body {
@@ -14,70 +29,137 @@ body {
     color: white;
 }
 
-
-.outlined { /* not very accurate but itll do lmao */
-    color: white;
-    -webkit-text-stroke: 5px transparent;
-    animation: outline-pulse 5s ease-in-out infinite;
-}
-@keyframes outline-pulse {
-  0%, 100% {
-    -webkit-text-stroke-color: transparent;
-  }
-  50% {
-    -webkit-text-stroke-color: #ffffff5a;
-  }
-}
-
-header {
-  padding: 20px;
-  text-align: center;
-}
-
 a {
-  color: #ff0000;
+  color: #feaec9;
   text-decoration: none;
 }
 a:hover {
-  color: #ffff00;
+  color: #fef200;
 }
-
 
 .bigcontain {
     display: flex;
     flex-direction: row;
     justify-content: center;
+    text-align: left;
+}
+
+.leftcontain{
+  position: relative;
+  min-height: 400px;
+  width: 55%;
+  padding: 5px;
+}
+.rightcontain{
+  width: 35%;
 }
 
 .leftcontain, .rightcontain {
-  width: 40%;
+  margin: 1.5vw;
+  text-align: left;
+  /*
   border: 5px solid #fff;
   background-color: #000000;
-  margin: 1.5vw;
+  */
+
+  /* debug so i see properly
+  
+  border: 2px solid #00bbff;
+  */
 }
 
-@media (max-width: 768px) {
-  .container {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .leftcontain, .rightcontain {
-    width: 85%;
-  }
+.boxa{
+  text-align: center;
+  padding: 10px;
 }
 
-h1, h2, h3, h4, label {
+footer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  color: white;
   text-align: center;
 }
 
-@font-face {
-  font-family: "8bitoperator JVE Regular";
-  src: url("fonts/8bitoperator_jve.woff") format("woff2");
-  font-weight: 800;
-  font-style: normal;
-  size-adjust: 150%;
+button {
+  border: 2px solid transparent;
+  background-color: transparent;
+  color: #fff;
+  font-family: "8bitoperator JVE Regular", monospace;
+  font-size: large;
+  padding: 5px 5px 5px 0;
+  display: inline-flex;
+  align-items: center;
+
+  margin-left: 15px;
 }
+button:hover {
+  color: #fef200;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.3;
+  cursor: default;
+  color: #fff;
+}
+
+li::marker {
+  content: '*';
+}
+li:hover {
+  list-style-image: url('../images/assets/YOU.png');
+}
+li:hover::marker {
+  content: normal;
+}
+
+
+.segments {
+  margin: 10px;
+  padding-top: 2vh;
+}
+
+summary:hover {
+  color: #fef200;
+}
+summary.outlined:hover {
+  letter-spacing: 1px;
+  transition: all ease-out 0.3s;
+  color: #fef200;
+
+  --this-is-so-useless-but-im-doing-it-anyway: #fef2005a;
+}
+
+.entry {
+  display: none;
+}
+.entry.active {
+  display: block;
+}
+
+
+.outlined { /* not very accurate but itll do lmao */
+    color: white;
+    -webkit-text-stroke: 5px transparent;
+    animation: gaster-text-effect-thing 5s ease-in-out infinite;
+    
+    --this-is-so-useless-but-im-doing-it-anyway: #ffffff5a;
+    transition: all ease-out 0.3s;
+}
+@keyframes gaster-text-effect-thing {
+  0%, 100% {
+    -webkit-text-stroke-color: transparent;
+  }
+  50% {
+    -webkit-text-stroke-color: var(--this-is-so-useless-but-im-doing-it-anyway);
+  }
+}
+
+
+
+
+/* ---- stuff from the preview thing idk ----- */
 
 .box_container {
   width: 30%;
@@ -121,13 +203,13 @@ h1, h2, h3, h4, label {
 .preview_box {
   position: relative;
   width: 80%;
-  height: 300px;
+  height: 400px;
   overflow: hidden;
   min-width: 0;
   min-height: 0;
 
-  margin: 2vw auto;
-  background-image: url('../images/assets/delta-rune-maker.gif');
+  margin: 1.5vw auto;
+  /* background-image: url('../images/assets/delta-rune-maker.gif'); */
   background-size: contain;
   background-position: center;
 }
@@ -144,7 +226,6 @@ h1, h2, h3, h4, label {
   overflow: hidden;
   width: 100% !important;
   height: 100% !important;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   
 }
 

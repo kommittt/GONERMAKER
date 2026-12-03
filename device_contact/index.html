@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>MC_GONERMAKER</title>
+    <link href="../images/assets/mcgonermaker.ico" rel="icon" type="image/x-icon">
+    <meta name="description" content="CREATE YOUR OWN VESSEL.">
+    <!-- <meta name="author" content="scientists reveal that Hi"> -->
+    <!-- also im so not used to the tab separator things being like. so small in this file -->
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <script src="../js/extended_skin_builder.js" defer></script>
+    <script src="../audio/clickaclicka.js" defer></script>
+    <script src="../js/pahe.js" defer></script>
+    <script type="module" src="../js/main.js" defer></script>
+    
+    <script src="https://unpkg.com/typeit@8.8.7/dist/index.umd.js"></script>
+</head>
+
+<!--
+IF YOU WISH TO WITNESS THE OLD VERSION
+YOU MAY VISIT IT BY GOING TO GONERMAKER/oldversion.html.
+
+IN ANY CASE
+WE HOPE YOU ENJOY
+OUR CREATION.
+-->
+
+<body onclick=sndSelect()>
+
+  <header>
+    <div>
+      <span class="outlined" style="font-size: xx-large;">
+        GONERMAKER V1
+      </span>
+      <span class="outlined" style="font-size:large;">A MINECRAFT VESSEL SKIN CREATOR</span>
+      <br> 
+      <span style="font-size: smaller;">
+        <a href="https://vortigern-the-grey.github.io/WEBPAGE_GONERMAKER_MINECRAFT/">original site</a> made by <a href="https://www.reddit.com/r/VesSOUL/comments/1xalvv6/comment/19rg5jz0d4d5t/">vortigern-the-grey</a>
+        --- extended version (this) by <a href="https://www.reddit.com/user/kommittt/">kommittt</a>
+        --- <a onclick="audANOTHERHIM()" id="txtANOTHERHIM" title="this doesnt remove the sound effects, just the bgm">disable music</a>
+      </span>
+    </div>
+
+    <audio loop autoplay id="audANOTHERHIM">
+      <source src="../audio/AUDIO_ANOTHERHIM.ogg" type="audio/ogg">
+      YOUR INTERFACE DOES NOT SUPPORT THE AUDIO ELEMENT.
+    </audio>
+  </header>
+
+    <div class="bigcontain">  <!-- dude im so washed at coding my adhd ass cant focus-->
+      <div class="leftcontain">
+
+        <div class="entry active" id="entrymodel"> <!-- slim or wide model -->
+          <h2 class="outlined" id="textmodel"></h2>
+
+          <ul>
+            <li> <button class="buttonmodel" value="1">SLIM</button> </li>
+            <li> <button class="buttonmodel" value="2">WIDE</button> </li>
+          </ul> 
+        </div>
+
+        <div class="entry" id="entryhead"> <!-- ehad  -->
+          <h2 class="outlined" id="texthead"></h2>
+
+          <ul>
+            <li> <button>HEAD_1</button> </li>
+            <li> <button>placeholder</button> </li>
+            <li> <button>placeholder</button> </li>
+            <li> <button>placeholder</button> </li>
+            <li> <button>placeholder</button> </li>
+            <li> <button>placeholder</button> </li>
+            <li> <button>placeholder</button> </li>
+            <li> <button>placeholder</button> </li>
+            <li> <button>placeholder</button> </li>
+            <li> <button>placeholder</button> </li>
+            <li> <button>placeholder</button> </li>
+          </ul> 
+        </div>
+
+        <div class="entry" id="entryeyes"> <!-- eyes yes or no -->
+          <h2 class="outlined" id="texteyes"></h2>
+
+          <ul>
+            <li> <button>NONE</button> </li>
+            <li> <button>SHADOWED</button> </li>
+            <li> <button>CLOSED</button> </li>
+            <li> <button>EMPTY</button> </li>
+            <li> <button>EYES_1</button> </li>
+            <li> <button>EYES_2</button> </li>
+            <li> <button>EYES_3</button> </li>
+            <li> <button>EYES_4</button> </li>
+            <li> <button>EYES_5</button> </li>
+            <li> <button>EYES_6</button> </li>
+            <li> <button>EYES_7</button> </li>
+          </ul> 
+        </div>
+
+        <div class="entry" id="entrytrait"> <!-- eye colour -->
+          <h2 class="outlined" id="texttrait"></h2>
+
+          <ul>
+            <li> <button>NONE</button> </li>
+            <li> <button>DETERMINATION</button> </li>
+            <li> <button>BRAVERY</button> </li>
+            <li> <button>JUSTICE</button> </li>
+            <li> <button>KINDNESS</button> </li>
+            <li> <button>PATIENCE</button> </li>
+            <li> <button>INTEGRITY</button> </li>
+            <li> <button>PERSEVERANCE</button> </li>
+            <li> <button>HOPE</button> </li>
+            <li> <button>HATE</button> </li>
+          </ul> 
+        </div>
+
+        <div class="entry" id="entrydepth"> <!-- bangs or something the outer layer hting -->
+          <h2 class="outlined" id="textdepth"></h2>
+
+          <ul>
+            <li> <button>FRINGE_1</button> </li>
+            <li> <button>placeholder</button> </li>
+          </ul> 
+        </div>
+
+        <div class="entry" id="entrytorso"> <!-- ody base layer -->
+          <h2 class="outlined" id="texttorso"></h2>
+
+          <ul>
+            <li> <button>TORSO_1</button> </li>
+            <li> <button>placeholder</button> </li>
+          </ul> 
+        </div>
+
+        <div class="entry" id="entryclothes"> <!-- second layer of clothing or more complex  -->
+          <h2 class="outlined" id="textclothes"></h2>
+
+          <ul>
+            <li> <button>CLOTHING_1</button> </li>
+            <li> <button>placeholder</button> </li>
+          </ul> 
+        </div>
+
+        <div class="entry" id="entrylegs"> <!--ants  -->
+          <h2 class="outlined" id="textlegs"></h2>
+
+          <ul>
+            <li> <button>LEGS_1</button> </li>
+            <li> <button>placeholder</button> </li>
+          </ul> 
+        </div>
+
+        <div class="entry" id="entryfeet"> <!-- shoes or dogs out :droo  -->
+          <h2 class="outlined" id="textfeet"></h2>
+
+          <ul>
+            <li> <button>BARE</button> </li>
+            <li> <button>FOOTWEAR_1 pink slippers (sans)</button> </li>
+            <li> <button>FOOTWEAR_1B slippers (white)</button> </li>
+            <li> <button>FOOTWEAR_2 sneakers</button> </li>
+            <li> <button>FOOTWEAR_2B sneakers2</button> </li>
+            <li> <button>FOOTWEAR_3 boots</button> </li>
+            <li> <button>FOOTWEAR_3B bootsB (long)</button> </li>
+            <li> <button>FOOTWEAR_4 sandals</button> </li>
+            <li> <button>FOOTWEAR_5 socks</button> </li>
+            <li> <button>FOOTWEAR_6 ...paws?? or highs</button> </li>
+            <li> <button>FOOTWEAR_7 armour kris boots</button> </li>
+            <li> <button>FOOTWEAR_7B hooves</button> </li>
+          </ul> 
+        </div>
+
+        <div class="entry" id="entryaccessories"> <!-- accessories  -->
+          <h2 class="outlined" id="textaccessories"></h2>
+
+          <ul>
+            <li> <button>RIBBON</button> </li>
+            <li> <button>BANDANA</button> </li>
+            <li> <button>GLASSES</button> </li>
+            <li> <button>GLASSES_B</button> </li>
+            <li> <button>GLOVES</button> </li>
+            <li> <button>HEADBAND</button> </li>
+            <li> <button>HAIRCLIP</button> </li>
+            <li> <button>CROWN</button> </li>
+            <li> <button>MOSS</button> </li>
+            <li> <button>placeholder</button> </li>
+            <li> <button>placeholder</button> </li>
+
+          </ul> 
+        </div>
+
+        <div class="entry" id="entryfeeling"> <!-- extras  -->
+          <h2 class="outlined" id="textfeeling"></h2>
+
+          <ul>
+            <li> <button title="THEN NOTHING IT IS.">NOTHING</button> none </li>
+            <li> <button title="HOW INTERESTING.">LOVE</button> chara blush </li>
+            <li> <button title="A FLOWER'S DREAM.">HOPE</button> chapter 5 coloured flowers on body </li>
+            <li> <button title="FOR THE FALLEN.">NOSTALGIA</button> buttercup crown </li>
+            <li> <button title="IT DID WHAT IT HAD TO DO.">FEAR</button> dust on its hands, dusttale </li>
+            <li> <button title="A CONNECTION WILL BE PROVIDED.">YEARNING</button> red friendship bracelet (connection to player) </li>
+            <li> <button title="THEN IT SHALL BE TRAPPED WITH YOU.">TRAPPED</button> shackles </li>
+            <li> <button title="FREEDOM.">DETACHMENT</button> add ear wings </li>
+            <li> <button title="THE STRINGS ARE ALREADY ATTACHED.">MANIA</button> spamton's glasses</li>
+            <li> <button title="SO IT CANNOT SEE YOUR SHAME.">DISGUST</button> blindfold </li>
+            <li> <button>PROCEED.</button> soul </li>
+          </ul> 
+        </div>
+
+        <div class="entry" id="entryhonest"> <!-- kris fakeout  -->
+          <h2 class="outlined" id="texthonest"></h2>
+
+          <ul>
+            <li> <button>YES</button> </li>
+            <li> <button>NO</button> </li>
+          </ul> 
+        </div>
+
+        <div class="entry" id="entryseizure"> <!--   -->
+          <h2 class="outlined" id="textseizure"></h2>
+
+          <ul>
+            <li> <button>YES</button> </li>
+            <li> <button>NO</button> </li>
+          </ul> 
+        </div>
+
+        <div class="entry" id="entryfinal">
+          <h2 class="outlined" id="textfinal"></h2>
+
+          <ul>
+            <li> <button><a style="color: white;" href="../index.html" title="THE BEGINNING.">RESET</a></button> </li>
+
+          <div class="box_container">
+            <div class="sprite_box">
+              <canvas class="sprite_canvas" id="live_skin_canvas" width="64" height="64"> </canvas>
+            </div>
+          </div>
+
+          </ul> 
+        </div>
+
+  <script>
+    const typers = {
+      'entrymodel': () =>
+        new TypeIt('#textmodel', { speed: 50, cursor: false })
+
+          .type('FIRST.')
+          .pause(500).break().break()
+
+          .type('YOU MUST CREATE ')
+          .pause(300).type('A VESSEL.')
+
+          .pause(500).break().break()
+
+          .type('SELECT YOUR PREFERRED FRAME.')
+          .go(),
+
+      'entryhead': () =>
+        new TypeIt('#texthead', { speed: 50, cursor: false })
+          .type('SELECT THE HEAD THAT YOU PREFER.')
+          .go(),
+
+      'entryeyes': () =>
+        new TypeIt('#texteyes', { speed: 50, cursor: false })
+          .type('GIVE IT THE GIFT OF SIGHT.')
+          .go(),
+
+      'entrytrait': () =>
+        new TypeIt('#texttrait', { speed: 50, cursor: false })
+          .type('WHAT TRAIT DO YOU IMBUE IT WITH?')
+          .go(),
+
+      'entrydepth': () =>
+        new TypeIt('#textdepth', { speed: 50, cursor: false })
+          .type('GIVE IT DEPTH.')
+          .go(),
+
+      'entrytorso': () =>
+        new TypeIt('#texttorso', { speed: 50, cursor: false })
+          .type('SELECT THE TORSO THAT YOU PREFER.')
+          .go(),
+
+      'entryclothes': () =>
+        new TypeIt('#textclothes', { speed: 50, cursor: false })
+          .type('CLOTHE YOUR CREATION.')
+          .go(),
+
+      'entrylegs': () =>
+        new TypeIt('#textlegs', { speed: 50, cursor: false })
+          .type('SELECT THE LEGS THAT YOU PREFER.')
+          .go(),
+
+      'entryfeet': () =>
+        new TypeIt('#textfeet', { speed: 50, cursor: false })
+          .type('HOW WILL IT WALK THE WORLD?')
+          .go(),
+
+      'entryaccessories': () =>
+        new TypeIt('#textaccessories', { speed: 50, cursor: false })
+          .type('PLEASE GIVE IT A GIFT.')
+          .go(),
+
+      'entryfeeling': () =>
+        new TypeIt('#textfeeling', { speed: 50, cursor: false })
+          .type('HOW DO YOU FEEL ABOUT YOUR CREATION? (IT WILL NOT HEAR.)')
+          .go(),
+
+      'entryhonest': () =>
+        new TypeIt('#texthonest', { speed: 50, cursor: false })
+          .type('HAVE YOU ANSWERED HONESTLY?')
+          .go(),
+
+      'entryseizure': () =>
+        new TypeIt('#textseizure', { speed: 50, cursor: false })
+          .type('YOU ACKNOWLEDGE THE POSSIBILITY OF PAIN AND SEIZURE.')
+          .go(),
+
+      'entryfinal': () =>
+        new TypeIt('#textfinal', { speed: 50, cursor: false })
+        
+          .type('THANK YOU FOR YOUR TIME.')
+          .pause(700).break().break()
+
+          .type('YOUR ANSWERS')
+          .pause(500).break()
+
+          .type('YOUR WONDERFUL CREATION')
+          .pause(700).break().break()
+
+          .type('CAN NOW BE USED.')
+          .go(),
+          /* really living it up to the "i am a machine that turns code into spaghetti code" name. someone save me */
+    };
+  </script>
+        <footer>
+          <button id="previous">PREVIOUS ENTRY</button>
+          <button id="next">NEXT ENTRY</button>
+        </footer>
+
+      </div>
+
+      <div class="rightcontain">
+        <div class="boxa">
+
+          <h2 class="outlined">YOUR VESSEL.</h2>
+
+            <div class="preview_box" id="preview_box"> 
+              <canvas id="canvas-container"></canvas>
+            </div>
+            <h3>
+              <div class="controls">
+                <button id="buttsIdle"  style="font-size: smaller;">IDLE</button>
+                <button id="buttsWalk" style="font-size: smaller;">WALK</button>
+                <button id="buttsRun" style="font-size: smaller;">RUN</button>
+                <button id="buttsStop" style="font-size: smaller;">STOP</button>
+              </div>
+              <a href="." title="RESET THE PROGRAM.">DISCARD</a>
+            </h3>
+
+          </div>
+
+      </div>
+  </div>
+
+</body>
+
+</html>
