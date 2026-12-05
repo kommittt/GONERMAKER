@@ -1,18 +1,19 @@
 
 function sndSelect(){
-    var audio = new Audio("../audio/snd_select.wav");
+    var audio = new Audio("/audio/snd_select.wav");
     audio.volume = 0.8;
     audio.play(); 
 }
 
 function sndSqueak() {
-  var audio = new Audio("../audio/snd_squeak.wav");
+  var audio = new Audio("/audio/snd_squeak.wav");
   audio.volume = 0.5;
   audio.play();
 }
 
 function audANOTHERHIM() {
    var audio = document.getElementById('audANOTHERHIM');
+   audio.play();
    audio.muted = !audio.muted;
 
    if (audio.muted) {

@@ -1,42 +1,47 @@
 // needed a new one -k 
 
+// vorti if youre reading this, feel free to optimise my code cause like    im hot ass at it
+// maybe optimise the entire drawImage and the image array thing with a table because most of them repeat, except the path
+
 const canvas = document.getElementById("live_skin_canvas");
 const ctxLive = canvas.getContext("2d");
 console.log("skin_builder.js: Box canvas");
 
-// soul init
-const initbase = "../images/extended/0default/INITIALISATION.png";
-fetch (initbase, { cache: "force-cache" });
+
+// base paths
+const basePath = "../images/extended/";
+const pathSlim = basePath + "5-6body_slim/";
+const pathWide = basePath + "5-6body_wide/";
+
+// soul init and placeholder slim/wifde
+// once user selects a model, it gets replaced by the base skin layer
+const initbase = basePath + "0default/INITIALISATION.png";
+const initPlaceholder = {
+  1: basePath + "0default/slim.png",
+  2: basePath + "0default/wide.png",
+};
 
 
-// placeholder slim/wide
-const initSlimPlaceholder = "../images/extended/0default/slim.png";
-fetch (initSlimPlaceholder, { cache: "force-cache" });
-const initWidePlaceholder = "../images/extended/0default/wide.png";
-fetch (initWidePlaceholder, { cache: "force-cache" });
+// actual images
+const gonerHeadIndex = Array.from({ length: 6 }, (value, index) => basePath + "1head/" + index + ".png");
+const gonerFringeIndex = Array.from({ length: 6 }, (value, index) => basePath + "2fringe/" + index + ".png");
+const gonerEyesIndex = Array.from({ length: 6 }, (value, index) => basePath + "3eyes/" + index + ".png");
+const gonerEyeColIndex = Array.from({ length: 6 }, (value, index) => basePath + "4eyecolour/" + index + ".png");
+// torso or layer thing
+function getBodyPath(varModel, type, index) {
+  const folder = (varModel === 1) ? pathSlim : pathWide;
+  return folder + type + "/" + index + ".png"; }
 
+// folders: 5-6body_slim/torso or /layer; 5-6body_wide/torso or /layer
+const gonerTorsoIndexSlim = Array.from({ length: 6 }, (value, index) => pathSlim + "torso/" + index + ".png");
+const gonerLayerIndexSlim = Array.from({ length: 6 }, (value, index) => pathSlim + "layer/" + index + ".png");
+const gonerTorsoIndexWide = Array.from({ length: 6 }, (value, index) => pathWide + "torso/" + index + ".png");
+const gonerLayerIndexWide = Array.from({ length: 6 }, (value, index) => pathWide + "layer/" + index + ".png");
 
-const pathSlim = "../images/extended/5-6body_slim/";
-const pathWide = "../images/extended/5-6body_wide/";
-
-
-// Array of vessel body textures
-const gonerTorsoIndexSlim = [
-  pathSlim+"torso/placeholder.png", 
-];
-const gonerLayerIndexSlim = [
-  pathSlim+"layer/placeholder.png", 
-];
-
-const gonerTorsoIndexWide = [
-  pathWide+"torso/placeholder.png", 
-];
-const gonerLayerIndexWide = [
-  pathWide+"layer/placeholder.png", 
-];
-
-const gonerHairIndex = Array.from({ length: 5 }, (value, index) => "../images/GONER_HAIR/IMAGE_GONERHAIR_" + index + ".png");
-
+const gonerLegsIndex = Array.from({ length: 6 }, (value, index) => basePath + "7legs/" + index + ".png");
+const gonerFeetIndex = Array.from({ length: 6 }, (value, index) => basePath + "8feet/" + index + ".png");
+const gonerGiftIndex = Array.from({ length: 6 }, (value, index) => basePath + "9gift/" + index + ".png");
+const gonerFeelIndex = Array.from({ length: 6 }, (value, index) => basePath + "10feel/" + index + ".png");
 
 
 // preload all sprites to prevent lag
@@ -64,82 +69,125 @@ function loadImage(path) {
 
 preloadImages(gonerTorsoIndexSlim);
 preloadImages(gonerLayerIndexSlim);
-
 preloadImages(gonerTorsoIndexWide);
 preloadImages(gonerLayerIndexWide);
 
-preloadImages(gonerHairIndex);
-fetch("../images/GONER_GIFTS/IMAGE_GONERGIFT_KINDNESS.png", { cache: "force-cache" });
+preloadImages(gonerHeadIndex);
+preloadImages(gonerFringeIndex);
+preloadImages(gonerEyesIndex);
+preloadImages(gonerEyeColIndex);
+preloadImages(gonerLegsIndex);
+preloadImages(gonerFeetIndex);
+preloadImages(gonerGiftIndex);
+preloadImages(gonerFeelIndex);
+
+fetch("../images/extended/11fakeout/0.png", { cache: "force-cache" });
+fetch("../images/extended/11fakeout/1.png", { cache: "force-cache" });
+fetch("../images/extended/11fakeout/2.png", { cache: "force-cache" });
 
 ctxLive.imageSmoothingEnabled = false;
-  
-let currentModel = 1;
-let currentHead = 1;
-let currentBody = 1;
-let currentBodyLayer = 1;
-let toggleBlush = false;
-let toggleHair = false;
+
+
+// aaa
+let currentModel = 0;         // 0default - slim/wide option
+let currentHead = 0;          // 1head
+let currentFringe = 0;        // 2fringe - head layer/bangs/whatever
+let currentEyes = 0;          // 3eyes
+let currentEyeColour = 0;     // 4eyecolour
+let currentBody = 0;          // 5-6body/torso
+let currentBodyLayer = 0;     // 5-6body/layer
+let currentLegs = 0;          // 7legs
+let currentFeet = 0;          // 8feet
+let currentGift = 0;          // 9gift - accessories, maybe multiple choice if im not lazy lol
+let currentFeel = 0;          // 10feel (extras), UNIQUE
+let toggleFakeout = 0;       // kris easter egg
 let modelChosen = false;
 
-async function drawGonerSprite(varModel, intHead, intBody, intBodyLayer, boolHair, boolBlush) {
+
+//  raaaaaahhhh
+async function drawGonerSprite(varModel, intHead, intFringe, intEyes, intEyeCol, intBody, intBodyLayer, intLegs, intFeet, intGift, intFeel, intFakeout) {
   console.log("drawGonerSprite(): Function initialised")
   ctxLive.clearRect(0, 0, canvas.width, canvas.height);
+
 
   if (!modelChosen) {
     const imgInitial = await loadImage(initbase);
     ctxLive.drawImage(imgInitial, 0, 0, 64, 64);
   return;
-  }
-
-
-    if (modelChosen) {
-      const placeholderpath = (varModel === 1) ? initSlimPlaceholder : initWidePlaceholder;
-      const imgPlaceholder = await loadImage(placeholderpath);
-      ctxLive.drawImage(imgPlaceholder, 0, 0, 64, 64);
-    }
-
+  } if (modelChosen) {
+    const placeholderpath = initPlaceholder[varModel];
+    const imgPlaceholder = await loadImage(placeholderpath);
+    ctxLive.drawImage(imgPlaceholder, 0, 0, 64, 64);
+   }
   await ctxLive.beginPath();
   console.log("drawGonerSprite(): Canvas cleared") 
 
+
   // Load and draw body image
-  let pathBody = null;
-  let pathBodyLayer = null;
+  const pathBody = getBodyPath(varModel, "torso", intBody);
+  const pathBodyLayer = getBodyPath(varModel, "layer", intBodyLayer);
 
-  if (varModel == 1) {
-    console.log("drawGonerSprite(): Slim model selected, loading slim texture for body type " + intBody)
-    pathBody = gonerTorsoIndexSlim[(intBody - 1)];
-    pathBodyLayer = gonerLayerIndexSlim[(intBody - 1)];
-
-  } else if (varModel == 2) {
-    console.log("drawGonerSprite(): Wide model selected, loading wide texture for body type " + intBody)
-    pathBody = gonerTorsoIndexWide[(intBody - 1)];
-    pathBodyLayer = gonerLayerIndexWide[(intBody - 1)];
-  };
   const imgBody = await loadImage(pathBody);
   ctxLive.drawImage(imgBody, 0, 0, 64, 64);
+  const imgBodyLayer = await loadImage(pathBodyLayer);
+  ctxLive.drawImage(imgBodyLayer, 0, 0, 64, 64);
 
-  
+
   // Load and draw head texture
   let pathHead = null;
-  pathHead = ("../images/GONER_HEADS/IMAGE_GONERHEAD_" + (intHead - 1) + ".png");
+  pathHead = (basePath + "1head/" + (intHead) + ".png");
   const imgHead = await loadImage(pathHead);
   ctxLive.drawImage(imgHead, 0, 0, 64, 64);
-  
-  // Load and draw hair texture if option selected
-  if (boolHair) {
-    let pathHair = null;
-    pathHair = "../images/GONER_HAIR/IMAGE_GONERHAIR_" + (intHead - 1) + ".png";
-    const imgHair = await loadImage(pathHair);
-    ctxLive.drawImage(imgHair, 0, 0, 64, 64);
-  };
 
-  // Load and draw blush texture if option selected
-  if (boolBlush) {
-    let pathBlush = null;  
-    pathBlush = "../images/GONER_GIFTS/IMAGE_GONERGIFT_KINDNESS.png";
-    const imgBlush = await loadImage(pathBlush);
-    ctxLive.drawImage(imgBlush, 0, 0, 64, 64);
-  };
+  // load + draw fring
+  let pathFringe = null;
+  pathFringe = (basePath + "2fringe/" + (intFringe) + ".png");
+  const imgFringe = await loadImage(pathFringe);
+  ctxLive.drawImage(imgFringe, 0, 0, 64, 64);
+  
+  // load + draw eye
+  let pathEyes = null;
+  pathEyes = (basePath + "3eyes/" + (intEyes) + ".png");
+  const imgEyes = await loadImage(pathEyes);
+  ctxLive.drawImage(imgEyes, 0, 0, 64, 64);
+
+  // load + draw eye col
+  let pathEyeCol = null;
+  pathEyeCol = (basePath + "4eyecolour/" + (intEyeCol) + ".png");
+  const imgEyeCol = await loadImage(pathEyeCol);
+  ctxLive.drawImage(imgEyeCol, 0, 0, 64, 64);
+
+  // load + draw legs
+  let pathLegs = null;
+  pathLegs = (basePath + "7legs/" + (intLegs) + ".png");
+  const imgLegs = await loadImage(pathLegs);
+  ctxLive.drawImage(imgLegs, 0, 0, 64, 64);
+
+  // load + draw feet
+  let pathFeet = null;
+  pathFeet = (basePath + "8feet/" + (intFeet) + ".png");
+  const imgFeet = await loadImage(pathFeet);
+  ctxLive.drawImage(imgFeet, 0, 0, 64, 64);
+
+  // load + draw accessories
+  let pathGift = null;
+  pathGift = (basePath + "9gift/" + (intGift) + ".png");
+  const imgGift = await loadImage(pathGift);
+  ctxLive.drawImage(imgGift, 0, 0, 64, 64);
+
+  // how do you feel about your creation
+  let pathFeel = null;
+  pathFeel = (basePath + "10feel/" + (intFeel) + ".png");
+  const imgFeel = await loadImage(pathFeel);
+  ctxLive.drawImage(imgFeel, 0, 0, 64, 64);
+
+  // Load and draw texture if option selected
+
+  let pathFakeout = null;  
+  pathFakeout = ("../images/extended/11fakeout/" + intFakeout + ".png");
+  const imgFakeout = await loadImage(pathFakeout);
+  ctxLive.drawImage(imgFakeout, 0, 0, 64, 64);
+
   
   // Send canvasUpdate to let 3d preview know canvas has been updated
   requestAnimationFrame(() => {
@@ -147,49 +195,135 @@ async function drawGonerSprite(varModel, intHead, intBody, intBodyLayer, boolHai
       canvas.dispatchEvent(new Event("canvasUpdate")) 
       console.log("canvasUpdate dispatched");    
     }, 0);
+
   });
 };
 
-drawGonerSprite(currentModel, currentHead, currentBody, currentBodyLayer, toggleHair, toggleBlush);
+drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
 
+
+// i hope someone gets the reference
+// also hi i love leaving omments in code where i know no one will read because im fucking stupid fr fr
 document.querySelectorAll(".buttonmodel").forEach(button => {
   button.addEventListener("click", function (event) {
     let selectedModel = parseInt(event.currentTarget.value);
-    console.log({ selectedModel });
     currentModel = selectedModel;
     modelChosen = true;
+    
+    console.log("* THE SKIN IS CONNECTED: " + selectedModel);
 
-    drawGonerSprite(currentModel, currentHead, currentBody, currentBodyLayer, toggleHair, toggleBlush);
-
+    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
   });
 });
 
-document.getElementById("head").addEventListener("change", function(event) {
-  const selectedHead = parseInt(event.target.value);
-  currentHead = selectedHead;
-  drawGonerSprite(currentModel, currentHead, currentBody, currentBodyLayer, toggleHair, toggleBlush); 
+document.querySelectorAll(".choice-head").forEach(button => {
+  button.addEventListener("click", function (event) {
+    let selectedHead = parseInt(event.currentTarget.value);
+    console.log("* THE HEAD IS CONNECTED: " + selectedHead);
+    currentHead = selectedHead;
+
+    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
+  });
 });
 
-document.getElementById("body").addEventListener("change", function(event) {
-  const selectedBody = parseInt(event.target.value);
-  currentBody = selectedBody;
-  drawGonerSprite(currentModel, currentHead, currentBody, currentBodyLayer, toggleHair, toggleBlush); 
+document.querySelectorAll(".choice-fringe").forEach(button => {
+  button.addEventListener("click", function (event) {
+    let selectedFringe = parseInt(event.currentTarget.value);
+    console.log("* THE FRINGE IS CONNECTED: " + selectedFringe);
+    currentFringe = selectedFringe;
+
+    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
+  });
 });
 
-document.getElementById("blush").addEventListener("change", function(event) {
-  if (this.checked) {
-    toggleBlush = true
-  } else {
-    toggleBlush = false
-  };
-  drawGonerSprite(currentModel, currentHead, currentBody, currentBodyLayer, toggleHair, toggleBlush); 
+document.querySelectorAll(".choice-eyes").forEach(button => {
+  button.addEventListener("click", function (event) {
+    let selectedEyes = parseInt(event.currentTarget.value);
+    console.log("* THE FACE IS CONNECTED: " + selectedEyes);
+    currentEyes = selectedEyes;
+
+    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
+  });
 });
 
-document.getElementById("hair").addEventListener("change", function(event) {
-  if (this.checked) {
-    toggleHair = true
-  } else {
-    toggleHair = false
-  };
-  drawGonerSprite(currentModel, currentHead, currentBody, currentBodyLayer, toggleHair, toggleBlush); 
+document.querySelectorAll(".choice-eyecol").forEach(button => {
+  button.addEventListener("click", function (event) {
+    let selectedEyeCol = parseInt(event.currentTarget.value);
+    console.log("* THE EYES ARE CONNECTED: " + selectedEyeCol);
+    currentEyeColour = selectedEyeCol;
+
+    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
+  });
+});
+
+document.querySelectorAll(".choice-body").forEach(button => {
+  button.addEventListener("click", function (event) {
+    let selectedbody = parseInt(event.currentTarget.value);
+    console.log("* THE BODY IS CONNECTED: " + selectedbody);
+    currentBody = selectedbody;
+
+    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
+  });
+});
+
+document.querySelectorAll(".choice-layer").forEach(button => {
+  button.addEventListener("click", function (event) {
+    let selectedlayer = parseInt(event.currentTarget.value);
+    console.log("* THE CLOTHES HAVE BEEN PROVIDED: " + selectedlayer);
+    currentBodyLayer = selectedlayer;
+
+    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
+  });
+});
+
+document.querySelectorAll(".choice-legs").forEach(button => {
+  button.addEventListener("click", function (event) {
+    let selectedlegs = parseInt(event.currentTarget.value);
+    console.log("* THE LEGS ARE CONNECTED: " + selectedlegs);
+    currentLegs = selectedlegs;
+
+    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
+  });
+});
+
+document.querySelectorAll(".choice-feet").forEach(button => {
+  button.addEventListener("click", function (event) {
+    let selectedfeet = parseInt(event.currentTarget.value);
+    console.log("* THE BASE IS CONNECTED: " + selectedfeet);
+    currentFeet = selectedfeet;
+
+    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
+  });
+});
+
+document.querySelectorAll(".choice-gift").forEach(button => {
+  button.addEventListener("click", function (event) {
+    let selectedgift = parseInt(event.currentTarget.value);
+    console.log("* the controlli is cannoli (accessories): " + selectedgift);
+    currentGift = selectedgift;
+
+    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
+  });
+});
+
+document.querySelectorAll(".choice-feel").forEach(button => {
+  button.addEventListener("click", function (event) {
+    let selectedfeel = parseInt(event.currentTarget.value);
+    console.log("* Don't you have anything better to do? (feel): " + selectedfeel);
+    currentFeel = selectedfeel;
+
+    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
+  });
+});
+
+document.querySelectorAll(".choice-fakeout").forEach(button => {
+  button.addEventListener("click", function (event) {
+    let selectedFakeout = parseInt(event.currentTarget.value);
+    if (selectedFakeout === 1) {
+      console.log("* No one can choose who they are in this world.");
+    }
+    toggleFakeout = selectedFakeout;
+
+    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
+  });
 });

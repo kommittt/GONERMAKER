@@ -5,25 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <title>MC_GONERMAKER</title>
-    <link href="images/assets/mcgonermaker.ico" rel="icon" type="image/x-icon">
+    <link href="/images/assets/mcgonermaker.ico" rel="icon" type="image/x-icon">
     <meta name="description" content="CREATE YOUR OWN VESSEL.">
     <!-- <meta name="author" content="scientists reveal that Hi"> -->
     <!-- also im so not used to the tab separator things being like. so small in this file -->
 
-    <link rel="stylesheet" href="css/styles.css">
-    <script src="js/extended_skin_builder.js" defer></script>
-    <script src="audio/clickaclicka.js" defer></script>
-    <script src="js/pahe.js" defer></script>
-    <script type="module" src="js/main.js" defer></script>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/extended_skin_builder.js" defer></script>
+    <script src="/audio/clickaclicka.js" defer></script>
+    <script src="/js/pahe.js" defer></script>
+    <script type="module" src="/js/main.js" defer></script>
     
     <script src="https://unpkg.com/typeit@8.8.7/dist/index.umd.js"></script>
 </head>
 
 <!--
-IF YOU WISH TO WITNESS THE OLD VERSION
-YOU MAY VISIT IT BY GOING TO GONERMAKER/oldversion.html.
+THANK YOU FOR USING
+THE SURVEY PROGRAM.
 
-IN ANY CASE
 WE HOPE YOU ENJOY
 OUR CREATION.
 -->
@@ -45,7 +44,7 @@ OUR CREATION.
     </div>
 
     <audio loop autoplay id="audANOTHERHIM">
-      <source src="audio/AUDIO_ANOTHERHIM.ogg" type="audio/ogg">
+      <source src="/audio/AUDIO_ANOTHERHIM.ogg" type="audio/ogg">
       YOUR INTERFACE DOES NOT SUPPORT THE AUDIO ELEMENT.
     </audio>
   </header>
@@ -76,6 +75,15 @@ OUR CREATION.
             <li> <button>placeholder</button> </li>
             <li> <button>placeholder</button> </li>
             <li> <button>placeholder</button> </li>
+            <li> <button>placeholder</button> </li>
+          </ul> 
+        </div>
+
+        <div class="entry" id="entrydepth"> <!-- bangs or something the outer layer hting -->
+          <h2 class="outlined" id="textdepth"></h2>
+
+          <ul>
+            <li> <button>FRINGE_1</button> </li>
             <li> <button>placeholder</button> </li>
           </ul> 
         </div>
@@ -112,15 +120,6 @@ OUR CREATION.
             <li> <button>PERSEVERANCE</button> </li>
             <li> <button>HOPE</button> </li>
             <li> <button>HATE</button> </li>
-          </ul> 
-        </div>
-
-        <div class="entry" id="entrydepth"> <!-- bangs or something the outer layer hting -->
-          <h2 class="outlined" id="textdepth"></h2>
-
-          <ul>
-            <li> <button>FRINGE_1</button> </li>
-            <li> <button>placeholder</button> </li>
           </ul> 
         </div>
 
@@ -211,8 +210,11 @@ OUR CREATION.
           <h2 class="outlined" id="texthonest"></h2>
 
           <ul>
-            <li> <button>YES</button> </li>
-            <li> <button>NO</button> </li>
+            <li> <button class="choice-fakeout" value="0">YES</button> </li>
+            <li> <button class="choice-fakeout" value="1">NO</button> </li>
+            <li> <button class="choice-fakeout"
+              style="opacity: 0;"
+              value="2">PERHAPS</button> </li>
           </ul> 
         </div>
 
@@ -229,7 +231,7 @@ OUR CREATION.
           <h2 class="outlined" id="textfinal"></h2>
 
           <ul>
-            <li> <button><a style="color: white;" href="index.html" title="THE BEGINNING.">RESET</a></button> </li>
+            <li> <button><a style="color: white;" href="/index.html" title="THE BEGINNING.">RESET</a></button> </li>
 
           <div class="box_container">
             <div class="sprite_box">
@@ -261,6 +263,11 @@ OUR CREATION.
           .type('SELECT THE HEAD THAT YOU PREFER.')
           .go(),
 
+      'entrydepth': () =>
+        new TypeIt('#textdepth', { speed: 50, cursor: false })
+          .type('GIVE IT DEPTH.')
+          .go(),
+
       'entryeyes': () =>
         new TypeIt('#texteyes', { speed: 50, cursor: false })
           .type('GIVE IT THE GIFT OF SIGHT.')
@@ -269,11 +276,6 @@ OUR CREATION.
       'entrytrait': () =>
         new TypeIt('#texttrait', { speed: 50, cursor: false })
           .type('WHAT TRAIT DO YOU IMBUE IT WITH?')
-          .go(),
-
-      'entrydepth': () =>
-        new TypeIt('#textdepth', { speed: 50, cursor: false })
-          .type('GIVE IT DEPTH.')
           .go(),
 
       'entrytorso': () =>

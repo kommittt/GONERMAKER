@@ -79,7 +79,7 @@ button::before {
     width: 16px;
     height: 16px;
     margin: 0 10px;
-    background: url('../images/assets/YOU.png');
+    background: url('/images/assets/YOU.png');
     opacity: 0;
 }
 button:hover {
@@ -120,7 +120,7 @@ a::before {
     width: 16px;
     height: 16px;
     margin: 0 10px;
-    background: url('../images/assets/YOU.png');
+    background: url('/images/assets/YOU.png');
     opacity: 0;
 }
 a:hover {

@@ -108,7 +108,7 @@ li::marker {
   content: '*';
 }
 li:hover {
-  list-style-image: url('../images/assets/YOU.png');
+  list-style-image: url('/images/assets/YOU.png');
 }
 li:hover::marker {
   content: normal;
