@@ -33,12 +33,18 @@ OUR CREATION.
     <div>
       <span class="outlined" style="font-size: xx-large;">
         GONERMAKER V1
+        <!-- v1 in case i update it with more sprites, fix code, or someone prs -->
       </span>
       <span class="outlined" style="font-size:large;">A MINECRAFT VESSEL SKIN CREATOR</span>
       <br> 
       <span style="font-size: smaller;">
-        <a href="https://vortigern-the-grey.github.io/WEBPAGE_GONERMAKER_MINECRAFT/">original site</a> made by <a href="https://www.reddit.com/r/VesSOUL/comments/1xalvv6/comment/19rg5jz0d4d5t/">vortigern-the-grey</a>
-        --- extended version (this) by <a href="https://www.reddit.com/user/kommittt/">kommittt</a>
+        <a title="original site!!" href="https://vortigern-the-grey.github.io/WEBPAGE_GONERMAKER_MINECRAFT/">original site</a> 
+        made by <a title="the thread that started it all, thank you to u/xsarafobie as well!"
+        href="https://www.reddit.com/r/VesSOUL/comments/1xalvv6/comment/19rg5jz0d4d5t/">vortigern-the-grey</a>
+
+        --- extended version (this) by <a title="if you liked this, consider visiting my site or commenting to show your appreciation <3"
+        href="https://www.reddit.com/user/kommittt/">kommittt</a>
+
         --- <a onclick="audANOTHERHIM()" id="txtANOTHERHIM" title="this doesnt remove the sound effects, just the bgm">disable music</a>
       </span>
     </div>
@@ -192,17 +198,17 @@ OUR CREATION.
           <h2 class="outlined" id="textfeeling"></h2>
 
           <ul>
-            <li> <button title="THEN NOTHING IT IS.">NOTHING</button> none </li>
-            <li> <button title="HOW INTERESTING.">LOVE</button> chara blush </li>
-            <li> <button title="A FLOWER'S DREAM.">HOPE</button> chapter 5 coloured flowers on body </li>
-            <li> <button title="FOR THE FALLEN.">NOSTALGIA</button> buttercup crown </li>
-            <li> <button title="IT DID WHAT IT HAD TO DO.">FEAR</button> dust on its hands, dusttale </li>
-            <li> <button title="A CONNECTION WILL BE PROVIDED.">YEARNING</button> red friendship bracelet (connection to player) </li>
-            <li> <button title="THEN IT SHALL BE TRAPPED WITH YOU.">TRAPPED</button> shackles </li>
-            <li> <button title="FREEDOM.">DETACHMENT</button> add ear wings </li>
-            <li> <button title="THE STRINGS ARE ALREADY ATTACHED.">MANIA</button> spamton's glasses</li>
-            <li> <button title="SO IT CANNOT SEE YOUR SHAME.">DISGUST</button> blindfold </li>
-            <li> <button>PROCEED.</button> soul </li>
+            <li> <button class="choice-feel" value="0" title="THEN NOTHING IT IS.">NOTHING</button> </li>
+            <li> <button class="choice-feel" value="1" title="HOW INTERESTING.">LOVE</button>  </li>
+            <li> <button class="choice-feel" value="2" title="A FLOWER'S DREAM.">HOPE</button> </li>
+            <li> <button class="choice-feel" value="3" title="FOR THE FALLEN.">NOSTALGIA</button> </li>
+            <li> <button class="choice-feel" value="4" title="IT DID WHAT IT HAD TO DO.">FEAR</button> dust on its hands, dusttale </li>
+            <li> <button class="choice-feel" value="5" title="A CONNECTION WILL BE PROVIDED.">YEARNING</button> red friendship bracelet (connection to player) </li>
+            <li> <button class="choice-feel" value="6" title="THEN IT SHALL BE TRAPPED WITH YOU.">TRAPPED</button> shackles </li>
+            <li> <button class="choice-feel" value="7" title="FREEDOM.">DETACHMENT</button> add ear wings </li>
+            <li> <button class="choice-feel" value="8" title="THE STRINGS ARE ALREADY ATTACHED.">MANIA</button> spamton's glasses</li>
+            <li> <button class="choice-feel" value="9" title="SO IT CANNOT SEE YOUR SHAME.">DISGUST</button> blindfold </li>
+            <li> <button class="choice-feel" value="10">PROCEED.</button> soul </li>
           </ul> 
         </div>
 
@@ -212,9 +218,7 @@ OUR CREATION.
           <ul>
             <li> <button class="choice-fakeout" value="0">YES</button> </li>
             <li> <button class="choice-fakeout" value="1">NO</button> </li>
-            <li> <button class="choice-fakeout"
-              style="opacity: 0;"
-              value="2">PERHAPS</button> </li>
+            <li style="opacity: 0;"> <button title="AN INTERESTING COINCIDENCE." class="choice-fakeout" value="2">...</button> </li>
           </ul> 
         </div>
 
@@ -222,8 +226,8 @@ OUR CREATION.
           <h2 class="outlined" id="textseizure"></h2>
 
           <ul>
-            <li> <button>YES</button> </li>
-            <li> <button>NO</button> </li>
+            <li> <button class="choice-seizure" value="0">YES</button> </li>
+            <li> <button class="choice-seizure" value="1">NO</button> </li>
           </ul> 
         </div>
 
@@ -231,7 +235,7 @@ OUR CREATION.
           <h2 class="outlined" id="textfinal"></h2>
 
           <ul>
-            <li> <button><a style="color: white;" href="../index.html" title="THE BEGINNING.">RESET</a></button> </li>
+            <li> <button><a style="color: white;" href="../index.html" title="THEN THE WORLD WAS COVERED IN DARKNESS.">RESET</a></button> </li>
 
           <div class="box_container">
             <div class="sprite_box">
@@ -357,7 +361,7 @@ OUR CREATION.
                 <button id="buttsRun" style="font-size: smaller;">RUN</button>
                 <button id="buttsStop" style="font-size: smaller;">STOP</button>
               </div>
-              <a href="" title="RESET THE PROGRAM.">DISCARD</a>
+              <a href="" title="IT WAS AS IF IT WAS NEVER THERE AT ALL.">ERASE</a>
             </h3>
 
           </div>

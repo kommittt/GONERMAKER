@@ -15,6 +15,8 @@ const pathWide = basePath + "5-6body_wide/";
 
 // soul init and placeholder slim/wifde
 // once user selects a model, it gets replaced by the base skin layer
+fetch("./images/extended/0default/INITIALISATION.png", { cache: "force-cache" });
+
 const initbase = basePath + "0default/INITIALISATION.png";
 const initPlaceholder = {
   1: basePath + "0default/slim.png",
@@ -41,7 +43,7 @@ const gonerLayerIndexWide = Array.from({ length: 6 }, (value, index) => pathWide
 const gonerLegsIndex = Array.from({ length: 6 }, (value, index) => basePath + "7legs/" + index + ".png");
 const gonerFeetIndex = Array.from({ length: 6 }, (value, index) => basePath + "8feet/" + index + ".png");
 const gonerGiftIndex = Array.from({ length: 6 }, (value, index) => basePath + "9gift/" + index + ".png");
-const gonerFeelIndex = Array.from({ length: 6 }, (value, index) => basePath + "10feel/" + index + ".png");
+const gonerFeelIndex = Array.from({ length: 10 }, (value, index) => basePath + "10feel/" + index + ".png");
 
 
 // preload all sprites to prevent lag
@@ -81,9 +83,12 @@ preloadImages(gonerFeetIndex);
 preloadImages(gonerGiftIndex);
 preloadImages(gonerFeelIndex);
 
-fetch("../images/extended/11fakeout/0.png", { cache: "force-cache" });
-fetch("../images/extended/11fakeout/1.png", { cache: "force-cache" });
-fetch("../images/extended/11fakeout/2.png", { cache: "force-cache" });
+fetch(basePath + "11fakeout/0.png", { cache: "force-cache" });
+fetch(basePath + "11fakeout/1.png", { cache: "force-cache" });
+fetch(basePath + "11fakeout/2.png", { cache: "force-cache" });
+
+fetch(basePath + "seizure/0.png", { cache: "force-cache" });
+fetch(basePath + "seizure/1.png", { cache: "force-cache" });
 
 ctxLive.imageSmoothingEnabled = false;
 
@@ -101,11 +106,12 @@ let currentFeet = 0;          // 8feet
 let currentGift = 0;          // 9gift - accessories, maybe multiple choice if im not lazy lol
 let currentFeel = 0;          // 10feel (extras), UNIQUE
 let toggleFakeout = 0;       // kris easter egg
+let currentAcknowledge = 0;       // hidden soul, idk it felt symbolic or cool
 let modelChosen = false;
 
 
 //  raaaaaahhhh
-async function drawGonerSprite(varModel, intHead, intFringe, intEyes, intEyeCol, intBody, intBodyLayer, intLegs, intFeet, intGift, intFeel, intFakeout) {
+async function drawGonerSprite(varModel, intHead, intFringe, intEyes, intEyeCol, intBody, intBodyLayer, intLegs, intFeet, intGift, intFeel, intFakeout, intAcknowledge) {
   console.log("drawGonerSprite(): Function initialised")
   ctxLive.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -182,11 +188,15 @@ async function drawGonerSprite(varModel, intHead, intFringe, intEyes, intEyeCol,
   ctxLive.drawImage(imgFeel, 0, 0, 64, 64);
 
   // Load and draw texture if option selected
-
   let pathFakeout = null;  
   pathFakeout = ("../images/extended/11fakeout/" + intFakeout + ".png");
   const imgFakeout = await loadImage(pathFakeout);
   ctxLive.drawImage(imgFakeout, 0, 0, 64, 64);
+
+  let pathAcknowledge = null;  
+  pathAcknowledge = ("../images/extended/seizure/" + intAcknowledge + ".png");
+  const imgAcknowledge = await loadImage(pathAcknowledge);
+  ctxLive.drawImage(imgAcknowledge, 0, 0, 64, 64);
 
   
   // Send canvasUpdate to let 3d preview know canvas has been updated
@@ -195,11 +205,10 @@ async function drawGonerSprite(varModel, intHead, intFringe, intEyes, intEyeCol,
       canvas.dispatchEvent(new Event("canvasUpdate")) 
       console.log("canvasUpdate dispatched");    
     }, 0);
-
   });
 };
 
-drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
+drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout, currentAcknowledge);
 
 
 // i hope someone gets the reference
@@ -212,7 +221,7 @@ document.querySelectorAll(".buttonmodel").forEach(button => {
     
     console.log("* THE SKIN IS CONNECTED: " + selectedModel);
 
-    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
+    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout, currentAcknowledge);
   });
 });
 
@@ -222,7 +231,7 @@ document.querySelectorAll(".choice-head").forEach(button => {
     console.log("* THE HEAD IS CONNECTED: " + selectedHead);
     currentHead = selectedHead;
 
-    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
+    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout, currentAcknowledge);
   });
 });
 
@@ -232,7 +241,7 @@ document.querySelectorAll(".choice-fringe").forEach(button => {
     console.log("* THE FRINGE IS CONNECTED: " + selectedFringe);
     currentFringe = selectedFringe;
 
-    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
+    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout, currentAcknowledge);
   });
 });
 
@@ -242,7 +251,7 @@ document.querySelectorAll(".choice-eyes").forEach(button => {
     console.log("* THE FACE IS CONNECTED: " + selectedEyes);
     currentEyes = selectedEyes;
 
-    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
+    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout, currentAcknowledge);
   });
 });
 
@@ -252,7 +261,7 @@ document.querySelectorAll(".choice-eyecol").forEach(button => {
     console.log("* THE EYES ARE CONNECTED: " + selectedEyeCol);
     currentEyeColour = selectedEyeCol;
 
-    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
+    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout, currentAcknowledge);
   });
 });
 
@@ -262,7 +271,7 @@ document.querySelectorAll(".choice-body").forEach(button => {
     console.log("* THE BODY IS CONNECTED: " + selectedbody);
     currentBody = selectedbody;
 
-    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
+    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout, currentAcknowledge);
   });
 });
 
@@ -272,7 +281,7 @@ document.querySelectorAll(".choice-layer").forEach(button => {
     console.log("* THE CLOTHES HAVE BEEN PROVIDED: " + selectedlayer);
     currentBodyLayer = selectedlayer;
 
-    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
+    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout, currentAcknowledge);
   });
 });
 
@@ -282,7 +291,7 @@ document.querySelectorAll(".choice-legs").forEach(button => {
     console.log("* THE LEGS ARE CONNECTED: " + selectedlegs);
     currentLegs = selectedlegs;
 
-    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
+    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout, currentAcknowledge);
   });
 });
 
@@ -292,7 +301,7 @@ document.querySelectorAll(".choice-feet").forEach(button => {
     console.log("* THE BASE IS CONNECTED: " + selectedfeet);
     currentFeet = selectedfeet;
 
-    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
+    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout, currentAcknowledge);
   });
 });
 
@@ -302,7 +311,7 @@ document.querySelectorAll(".choice-gift").forEach(button => {
     console.log("* the controlli is cannoli (accessories): " + selectedgift);
     currentGift = selectedgift;
 
-    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
+    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout, currentAcknowledge);
   });
 });
 
@@ -312,7 +321,7 @@ document.querySelectorAll(".choice-feel").forEach(button => {
     console.log("* Don't you have anything better to do? (feel): " + selectedfeel);
     currentFeel = selectedfeel;
 
-    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
+    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout, currentAcknowledge);
   });
 });
 
@@ -324,6 +333,15 @@ document.querySelectorAll(".choice-fakeout").forEach(button => {
     }
     toggleFakeout = selectedFakeout;
 
-    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout);
+    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout, currentAcknowledge);
+  });
+});
+
+document.querySelectorAll(".choice-seizure").forEach(button => {
+  button.addEventListener("click", function (event) {
+    let selectedAcknowledge = parseInt(event.currentTarget.value);
+    currentAcknowledge = selectedAcknowledge;
+
+    drawGonerSprite(currentModel, currentHead, currentFringe, currentEyes, currentEyeColour, currentBody, currentBodyLayer, currentLegs, currentFeet, currentGift, currentFeel, toggleFakeout, currentAcknowledge);
   });
 });
