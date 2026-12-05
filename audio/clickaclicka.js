@@ -1,12 +1,14 @@
 
+const stupid_ass_file_problems = new URL("./", document.currentScript.src).href;
+
 function sndSelect(){
-    var audio = new Audio("/audio/snd_select.wav");
+    var audio = new Audio(stupid_ass_file_problems + "snd_select.wav");
     audio.volume = 0.8;
     audio.play(); 
 }
 
 function sndSqueak() {
-  var audio = new Audio("/audio/snd_squeak.wav");
+  var audio = new Audio(stupid_ass_file_problems + "snd_squeak.wav");
   audio.volume = 0.5;
   audio.play();
 }
