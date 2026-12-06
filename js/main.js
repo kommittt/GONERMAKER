@@ -107,3 +107,21 @@ document.getElementById('buttsStop').addEventListener('click', () => {
   viewer.animation = null;
   
 });
+
+function buttsRotateToggle() {
+  const button = document.getElementById('buttsRotate');
+  button.addEventListener('click', () => {
+
+  viewer.autoRotate = !viewer.autoRotate;
+
+  if (viewer.autoRotate) {
+    button.textContent = "ROTATE OFF";
+  } else {
+    button.textContent = "ROTATE ON"; }
+  });
+}
+buttsRotateToggle();
+
+
+    
+
